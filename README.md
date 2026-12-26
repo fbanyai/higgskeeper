@@ -6,7 +6,10 @@ It stores metadata only. It does not download your media, and it does not change
 
 > Unofficial project. It is not affiliated with, endorsed by, or supported by Higgsfield.
 
-<!-- Add a screenshot here: ![Higgskeeper](docs/screenshot.png) -->
+<p align="center">
+  <img src="docs/images/main-screen.png" alt="Main screen: the folder tree on the left, the Unsorted view grouped by day, and three selected assets with the action bar" width="800">
+</p>
+<p align="center"><em>See what is left to sort, select it, and send it to a folder with one key.</em></p>
 
 ## Why this exists
 
@@ -32,6 +35,28 @@ The API details above are from December 2026. If Higgsfield adds folders to the 
 - Preview for images, video and audio
 - Incremental sync: after the first sync, it reads only new assets
 
+## Screenshots
+
+The screenshots show a demo library with stock photos, not real generations.
+
+### Move with the keyboard
+
+Sort a selection without the mouse: press `M`, type some letters of the folder name, and press Enter. If the folder does not exist, the same field creates it.
+
+![Move dialog with the text "co", the match "Client work / Coastal Coffee" and the option to create a folder](docs/images/move-palette.png)
+
+### Folders view
+
+Find a folder by its content, not only by its name. Each top-level folder is a card with previews of its assets and its counts.
+
+![Folders view with five folder cards, each with three previews, the asset count and the subfolder count](docs/images/folder-cards.png)
+
+### Preview
+
+Examine an asset at full size before you decide where it goes. Press Space to open it, and use the arrows to go to the next one.
+
+![Preview dialog with one image, its file name, model and folder, and the "Open original" link](docs/images/preview.png)
+
 ## Quick start
 
 Necessary: [Node.js](https://nodejs.org) 22.13 or later, and a Higgsfield account with MCP access.
@@ -52,22 +77,22 @@ npm start
 
 ### Keyboard and mouse
 
-| Input | Action |
-|---|---|
-| Click | Select or deselect an asset |
-| Shift+click | Select a range |
-| Arrows | Move the cursor |
-| Shift+arrows | Extend the selection |
-| `X` | Select or deselect the asset at the cursor |
-| `M` | Move to a folder. Type `Client / Campaign` to create folders |
-| `R` | Move to the last folder again |
-| `U` | Move to Unsorted |
-| `H` | Hide, or show again in the Hidden view |
-| Space, Enter or double-click | Preview |
-| Ctrl+A, Ctrl+Z | Select all, undo |
-| Esc | Clear the selection |
-| `N` | New folder |
-| `/` | Search |
+| Input                        | Action                                                       |
+| ---------------------------- | ------------------------------------------------------------ |
+| Click                        | Select or deselect an asset                                  |
+| Shift+click                  | Select a range                                               |
+| Arrows                       | Move the cursor                                              |
+| Shift+arrows                 | Extend the selection                                         |
+| `X`                          | Select or deselect the asset at the cursor                   |
+| `M`                          | Move to a folder. Type `Client / Campaign` to create folders |
+| `R`                          | Move to the last folder again                                |
+| `U`                          | Move to Unsorted                                             |
+| `H`                          | Hide, or show again in the Hidden view                       |
+| Space, Enter or double-click | Preview                                                      |
+| Ctrl+A, Ctrl+Z               | Select all, undo                                             |
+| Esc                          | Clear the selection                                          |
+| `N`                          | New folder                                                   |
+| `/`                          | Search                                                       |
 
 On macOS, Cmd also works in place of Ctrl.
 
@@ -81,11 +106,11 @@ On macOS, Cmd also works in place of Ctrl.
 
 ### Sync
 
-| Button | What it does |
-|---|---|
-| Sync new assets | Reads new items only. This also runs when you open the page |
+| Button                     | What it does                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Sync new assets            | Reads new items only. This also runs when you open the page                  |
 | Import projects as folders | Copies your project folders. It does not move assets that you already placed |
-| Full sync | Reads the full history again |
+| Full sync                  | Reads the full history again                                                 |
 
 ## How it works
 
@@ -106,11 +131,11 @@ Browser (localhost:4455)  <-->  server.mjs  <-->  Higgsfield MCP server (OAuth)
 
 Set these environment variables before you start the app.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `4455` | Local port |
-| `DATA_DIR` | `./data` | Folder for the database and the tokens |
-| `HF_MCP_URL` | `https://mcp.higgsfield.ai/mcp` | MCP server address |
+| Variable     | Default                         | Purpose                                |
+| ------------ | ------------------------------- | -------------------------------------- |
+| `PORT`       | `4455`                          | Local port                             |
+| `DATA_DIR`   | `./data`                        | Folder for the database and the tokens |
+| `HF_MCP_URL` | `https://mcp.higgsfield.ai/mcp` | MCP server address                     |
 
 To back up your folders, stop the app and copy the `data/` folder.
 
@@ -136,5 +161,7 @@ Issues and pull requests are welcome. If the sync fails, include the error text 
 ## Credits
 
 The [Inter](https://github.com/rsms/inter) typeface is included under the SIL Open Font License 1.1. See `public/inter-LICENSE.txt`.
+
+The photos in the screenshots come from [Lorem Picsum](https://picsum.photos), which serves photos from [Unsplash](https://unsplash.com).
 
 Higgsfield is a trademark of its owner. This project uses the name only to say which service it works with.
