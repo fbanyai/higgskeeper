@@ -1,0 +1,17 @@
+{
+  "name": "higgskeeper",
+  "description": "Housekeeping for your Higgsfield assets: a local GUI with folders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@toon-format/toon": "4.4.0"
+  }
+}

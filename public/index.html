@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Higgskeeper</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <h1><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4.6l2.2 2.4H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Higgskeeper</h1>
+  <nav id="views" aria-label="Views"></nav>
+  <div class="row"><h2>Folders</h2><button id="toggleAll" hidden></button><button id="newFolder" title="New folder (N)">New</button></div>
+  <nav id="tree" aria-label="Folders"></nav>
+  <footer>
+    <p id="status" role="status"></p>
+    <button id="connect" class="primary" hidden>Connect Higgsfield</button>
+    <button id="sync">Sync new assets</button>
+    <button id="import">Import projects as folders</button>
+    <button id="full">Full sync</button>
+  </footer>
+  <div id="resize" role="separator" aria-orientation="vertical" aria-label="Side menu width" aria-valuemin="180" aria-valuemax="600" tabindex="0" title="Drag to resize. Double-click to reset."></div>
+</aside>
+<main>
+  <header>
+    <div class="top">
+      <h2 id="title"></h2>
+      <input id="search" type="search" placeholder="Search  ( / )" aria-label="Search name or model">
+      <select id="model" aria-label="Model"></select>
+      <select id="source" aria-label="Source"><option value="">All sources</option><option value="generation">Generated</option><option value="upload">Uploaded</option></select>
+    </div>
+    <div class="tabs"><span id="types" role="group" aria-label="Type"></span><label class="zoom">Size <input id="zoom" type="range" min="90" max="340" value="170"></label></div>
+  </header>
+  <div id="grid" tabindex="0" aria-label="Assets"></div>
+  <div id="bar" hidden>
+    <strong id="selCount"></strong>
+    <button data-act="move" class="primary">Move <kbd>M</kbd></button>
+    <button data-act="again" id="again">Repeat <kbd>R</kbd></button>
+    <button data-act="unsort">Unsort <kbd>U</kbd></button>
+    <button data-act="hide" id="hide">Hide <kbd>H</kbd></button>
+    <button data-act="clear">Clear <kbd>Esc</kbd></button>
+  </div>
+</main>
+<div id="menu" role="menu" hidden></div>
+<dialog id="palette"><p id="ptitle"></p><input id="pq" placeholder="Folder name. Use / for a subfolder" aria-label="Folder"><ul id="plist"></ul></dialog>
+<dialog id="ask"><form method="dialog"><p id="askText"></p><input id="askInput" aria-label="Name"><div class="row"><button value="" type="button" id="askNo">Cancel</button><button class="primary" id="askYes" value="ok">OK</button></div></form></dialog>
+<dialog id="viewer"><div id="media"></div><div class="row"><span id="caption"></span><a id="open" target="_blank" rel="noopener noreferrer">Open original</a></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
